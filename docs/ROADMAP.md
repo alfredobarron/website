@@ -3,6 +3,25 @@
 La historia del sitio: lo hecho y lo decidido, con su porqué. Lo abierto vive en
 [PENDIENTES.md](PENDIENTES.md).
 
+## 2026-12-02 · Primera revisión mensual de Search Console
+
+Punto de partida para comparar cada mes ([MARKETING.md](MARKETING.md) §2). Búsqueda web,
+2026-09-03 a 2026-11-30: **9 clics, 350 impresiones, CTR 2.6 %, posición media 10**; 23 páginas
+indexadas (las 4 sin indexar son 3 redirecciones de variantes y 1 alterna con su canónica).
+
+- **Casi todo son nombres propios**: «alfredo barron» (40 impresiones, posición 4.3, 2 clics),
+  «universidad construrama» (36, 8.2), «autovision»/«auto vision» (28, 7), «reportr», «tráeme».
+  Quien busca el nombre de un proyecto quiere entrar a esa plataforma, no contratar: por eso los
+  casos de Universidad Construrama y Auto Vision tienen unas 50 impresiones y 0 clics. **No se
+  cambian sus títulos.**
+- **Ya hay consultas de servicio, aún lejos**: «desarrollo de aplicaciones ios y android»
+  (posición 44 a 64), «sistema de fraccionamientos» (35), «custom software development
+  aguascalientes» (71 a 77), «consultoría arquitectura plataforma» (71). Ninguna en el rango de 8
+  a 20 que pide ampliar una página.
+- **Hecho**: se reenvió el sitemap (Google lo había leído el 2026-11-29, con 23 de las 27
+  páginas) y se pidió indexar los dos artículos de las tiendas, que estaban «Descubierta:
+  actualmente sin indexar».
+
 ## 2026-12-02 · Los artículos también en LinkedIn y Medium
 
 - **LinkedIn**: publicado el post del artículo de las tiendas (dos párrafos y la liga).
