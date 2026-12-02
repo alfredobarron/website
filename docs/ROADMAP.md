@@ -3,6 +3,14 @@
 La historia del sitio: lo hecho y lo decidido, con su porqué. Lo abierto vive en
 [PENDIENTES.md](PENDIENTES.md).
 
+## 2026-12-02 · Los artículos también en LinkedIn y Medium
+
+- **LinkedIn**: publicado el post del artículo de las tiendas (dos párrafos y la liga).
+- **Medium**: se decidió importar ahí la versión en inglés de cada artículo, con la canónica al
+  sitio ([MARKETING.md](MARKETING.md) §5). «Custom software or off-the-shelf software» quedó
+  publicado el 2026-12-02 (canónica revisada: apunta a `/en/articles/…`) y «How to publish an app
+  on the App Store and Google Play» quedó programado para el 2026-12-05.
+
 ## 2026-12-02 · Artículos en inglés, el de diciembre y la 404 en los dos idiomas
 
 Con esto todo el sitio existe en español y en inglés, salvo `reportr/privacidad.html`, que se va

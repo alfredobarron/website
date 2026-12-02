@@ -23,4 +23,5 @@
       (2026-12-02). Siguen, en este orden: qué preguntarle a un desarrollador antes de
       contratarlo; el control de acceso con QR sin internet (Privada Box); y cuánto cuesta
       desarrollar una app en México, que espera a que decidas qué rangos de precio publicar. Cada
-      uno se comparte en LinkedIn, y Search Console se revisa cada mes.
+      uno se comparte en LinkedIn y su versión en inglés se importa a Medium unos días después
+      (§5); Search Console se revisa cada mes.

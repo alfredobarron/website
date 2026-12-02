@@ -177,8 +177,14 @@ de contratar, con ejemplos de los proyectos propios. Orden sugerido:
 4. Qué preguntarle a un desarrollador antes de contratarlo.
 5. Cómo funciona un control de acceso con QR que no depende del internet (el caso de Privada Box).
 
-Cada artículo se comparte en LinkedIn con dos o tres frases y la liga. Los artículos técnicos en
-inglés de Medium se quedan donde están, sin liga desde el inicio.
+Cada artículo se comparte en LinkedIn con dos o tres frases y la liga. Además, la versión en
+inglés se **importa a Medium** (decidido el 2026-12-02; ahí tuvieron buenos resultados los
+artículos de antes) con «Import a story», que pone la liga canónica a alfredobarron.com: así
+Medium suma lectores sin quitarle posicionamiento al sitio. Nunca copiar y pegar. Se programa
+unos días después de publicarlo en el sitio, para que Google indexe primero el original. Al
+importar, Medium pierde las tablas (se pasan a lista) y trae las tarjetas de caso con las letras
+A y B sueltas (se borran); el subtítulo de la vista previa se cambia por uno propio. Los artículos
+técnicos viejos de Medium se quedan donde están, sin liga desde el inicio.
 
 ## 6. Medición
 
