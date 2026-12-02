@@ -118,7 +118,7 @@ const inicio = {
                 a: 'Un servicio de mandados que vive de llamadas y mensajes: nadie sabe dónde va el repartidor ni cuánto cobrar por el envío.',
                 b: 'Tráeme: tres apps que cotizan, asignan y siguen cada mandado',
                 texto: 'Una app para quien pide, otra para el repartidor y otra para quien coordina la operación, sobre una sola API. El pedido se cotiza al momento y se sigue en el mapa hasta la puerta.',
-                datos: ['iOS y Android', 'Monterrey y Parral', 'Desde 2019'],
+                datos: ['iOS y Android', 'Monterrey y Parral', 'Desde 2018'],
                 enlace: [PROYECTOS.traeme, 'Ver el caso de Tráeme'],
                 imagen: 'traeme-web-movil',
                 alt: 'Sitio de Tráeme, la app de los mandados',
@@ -213,7 +213,7 @@ const inicio = {
         ],
         hechos: [
             ['Más de 15 años', 'construyendo software para empresas'],
-            ['Fundador de Tráeme', 'app de entregas a domicilio, desde 2019'],
+            ['Fundador de Tráeme', 'app de entregas a domicilio, desde 2018'],
             ['Creador de Privada', 'con apps publicadas en App Store y Google Play'],
             ['Autor de Smoke', 'librería de código abierto con más de 380 estrellas en GitHub'],
             ['Laravel, Vue, React Native, Python, AWS e IA', 'las herramientas con las que trabajo a diario'],
@@ -223,7 +223,7 @@ const inicio = {
             titulo: 'Trayectoria',
             lista: [
                 ['2025 a la fecha', 'Doble Dígito', 'Arquitecto de software', 'Diseño y desarrollo APIs y plataformas con Python y FastAPI.'],
-                ['2019 a la fecha', 'Tráeme', 'Fundador', 'Diseñé, desarrollé y puse en operación todas las piezas de una app de entregas a domicilio, y llevo su tecnología y su negocio.'],
+                ['2018 a la fecha', 'Tráeme', 'Fundador', 'Diseñé, desarrollé y puse en operación todas las piezas de una app de entregas a domicilio, y llevo su tecnología y su negocio.'],
                 ['2022 a 2024', 'Connectivity Solutions', 'Gerente de desarrollo', 'Dirigí el desarrollo de una plataforma que monitorea equipos de red en tiempo real, con Laravel, React y AWS.'],
                 ['2020 a 2022', 'Gericare', 'Líder de tecnología', 'Llevé la tecnología del grupo: sus sistemas, aplicaciones y sitios web, con Laravel, Vue y AWS.'],
                 ['2013 a 2018', 'Vialux', 'Líder de desarrollo full stack', 'Desarrollé un ERP con presupuestos, compras, reportes y conexión con SAP, con Laravel, Angular y AWS.'],
@@ -576,7 +576,7 @@ const proyectos = [
         descripcion: 'Cómo construí Tráeme, la app de los mandados: tres apps para cliente, repartidor y operación sobre una sola API, con seguimiento en el mapa.',
         og: 'traeme',
         h1: 'Tráeme, la app de los mandados',
-        respuesta: 'Tráeme es un servicio de entregas a domicilio que lleva comida, súper, farmacia y paquetes en Monterrey e Hidalgo del Parral. Lo fundé en 2019 y construí todo su sistema: una API y tres apps móviles, una para cada persona que participa en un pedido.',
+        respuesta: 'Tráeme es un servicio de entregas a domicilio que lleva comida, súper, farmacia y paquetes en Monterrey e Hidalgo del Parral. Lo fundé en 2018 y construí todo su sistema: una API y tres apps móviles, una para cada persona que participa en un pedido.',
         mensaje: 'Hola Alfredo, vi el caso de Tráeme y quiero platicar de un proyecto.',
         antes: {
             titulo: 'El punto de partida',
@@ -599,7 +599,7 @@ const proyectos = [
         ficha: [
             ['Tipo', 'Producto propio'],
             ['Mi papel', 'Fundador. Arquitectura, diseño y desarrollo de todo el sistema'],
-            ['Desde', '2019'],
+            ['Desde', '2018'],
             ['Plataformas', 'iOS, Android y web'],
             ['Tecnología', 'Laravel, React Native con Expo, MySQL y Amazon Web Services'],
             ['Sitio', '<a href="https://traeme.app" rel="noopener">traeme.app</a>'],

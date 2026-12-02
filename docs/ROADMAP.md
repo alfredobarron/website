@@ -3,6 +3,18 @@
 La historia del sitio: lo hecho y lo decidido, con su porqué. Lo abierto vive en
 [PENDIENTES.md](PENDIENTES.md).
 
+## 2026-12-02 · Capturas de la web nueva de Tráeme y su año de fundación
+
+`traeme-web-escritorio` y `traeme-web-movil` se volvieron a tomar con `node capturas.js
+traeme-web` cuando salió a producción la web nueva de traeme.app. Salen en el caso de Tráeme y
+en la pestaña «Entregas a domicilio» del inicio (en los dos idiomas). La captura de la app
+sigue siendo el recorte de Google Play hasta que salgan las apps nuevas.
+
+- **Tráeme se fundó en 2018, no en 2019**: corregido en el caso, la ficha, el «desde» del inicio,
+  la trayectoria de «Sobre mí» y `llms.txt`, en los dos idiomas.
+- **Las cifras no chocan**: las de traeme.app (más de 70 mil pedidos, más de 250 tiendas) son solo
+  de Parral; las del caso (más de 100 mil pedidos, más de 500 tiendas) suman las dos ciudades.
+
 ## 2026-12-02 · Primera revisión mensual de Search Console
 
 Punto de partida para comparar cada mes ([MARKETING.md](MARKETING.md) §2). Búsqueda web,

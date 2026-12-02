@@ -119,7 +119,7 @@ const inicio = {
                 a: 'An errand service that runs on phone calls and text messages: nobody knows where the courier is or what to charge for the trip.',
                 b: 'Tráeme: three apps that quote, assign and track every order',
                 texto: 'One app for the customer, one for the courier and one for the operations team, all on a single API. Each order is quoted on the spot and tracked on the map to the door.',
-                datos: ['iOS and Android', 'Monterrey and Parral', 'Since 2019'],
+                datos: ['iOS and Android', 'Monterrey and Parral', 'Since 2018'],
                 enlace: [PROYECTOS.traeme, 'Read the Tráeme case'],
                 imagen: 'traeme-web-movil',
                 alt: 'Website of Tráeme, a delivery app',
@@ -190,7 +190,7 @@ const inicio = {
         ],
         hechos: [
             ['More than 15 years', 'building software for businesses'],
-            ['Founder of Tráeme', 'a delivery app, since 2019'],
+            ['Founder of Tráeme', 'a delivery app, since 2018'],
             ['Creator of Privada', 'with apps on the App Store and Google Play'],
             ['Author of Smoke', 'an open source library with more than 380 stars on GitHub'],
             ['Laravel, Vue, React Native, Python, AWS and AI', 'the tools I work with every day'],
@@ -200,7 +200,7 @@ const inicio = {
             titulo: 'Background',
             lista: [
                 ['2025 to date', 'Doble Dígito', 'Software Architect', 'I design and build APIs and platforms with Python and FastAPI.'],
-                ['2019 to date', 'Tráeme', 'Founder', 'Designed, built and launched every piece of a delivery app, and I run its technology and its business.'],
+                ['2018 to date', 'Tráeme', 'Founder', 'Designed, built and launched every piece of a delivery app, and I run its technology and its business.'],
                 ['2022 to 2024', 'Connectivity Solutions', 'Development Manager', 'Led the development of a platform that monitors network devices in real time, with Laravel, React and AWS.'],
                 ['2020 to 2022', 'Gericare', 'Technology Lead', 'Ran technology for the group: its systems, apps and websites, with Laravel, Vue and AWS.'],
                 ['2013 to 2018', 'Vialux', 'Lead Full Stack Developer', 'Developed an ERP with budgeting, procurement, reporting and SAP connectivity, with Laravel, Angular and AWS.'],
@@ -550,7 +550,7 @@ const proyectos = [
         descripcion: 'How I built Tráeme, a delivery app: three apps for the customer, the courier and operations on a single API, with live tracking on the map.',
         og: 'traeme-en',
         h1: 'Tráeme, the app that runs your errands',
-        respuesta: 'Tráeme is a delivery service that brings food, groceries, pharmacy orders and packages in Monterrey and Hidalgo del Parral, Mexico. I founded it in 2019 and built its whole system: one API and three mobile apps, one for each person who takes part in an order.',
+        respuesta: 'Tráeme is a delivery service that brings food, groceries, pharmacy orders and packages in Monterrey and Hidalgo del Parral, Mexico. I founded it in 2018 and built its whole system: one API and three mobile apps, one for each person who takes part in an order.',
         mensaje: 'Hi Alfredo, I saw the Tráeme case and would like to talk about a project.',
         antes: {
             titulo: 'The starting point',
@@ -573,7 +573,7 @@ const proyectos = [
         ficha: [
             ['Type', 'My own product'],
             ['My role', 'Founder. Architecture, design and development of the whole system'],
-            ['Since', '2019'],
+            ['Since', '2018'],
             ['Platforms', 'iOS, Android and web'],
             ['Technology', 'Laravel, React Native with Expo, MySQL and Amazon Web Services'],
             ['Website', '<a href="https://traeme.app" rel="noopener">traeme.app</a>'],
