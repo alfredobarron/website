@@ -13,10 +13,12 @@
       de Privada (cuando haya una privada que autorice salir) y las de Universidad Construrama (las
       cifras del programa son del cliente). El bloque «En cifras» sale solo al agregar `cifras` al
       proyecto en `herramientas/sitio/datos-es.js`.
-- [ ] **Capturas de la app de Tráeme**: cuando salgan sus apps nuevas, cambiar la pantalla de la
-      página de apps móviles (hoy es un recorte de su ficha de Google Play, en
-      `herramientas/fuentes/traeme-app-pedido.png`) y agregar pantallas a su caso. Las del sitio
-      ya son las de la web nueva (2026-12-02).
+- [ ] **Capturas de las apps nuevas de Tráeme** (cliente, repartidor y admin, las v2 con el SDK 58
+      que esperan build y tiendas en [traeme](../../traeme/docs/PENDIENTES.md)): al salir, cambiar
+      la pantalla de la página de apps móviles y de la tarjeta del caso (hoy es un recorte de su
+      ficha de Google Play, `herramientas/fuentes/traeme-app-pedido.png`) y agregar una galería de
+      pantallas a su caso, como la de Reportr. Las capturas del sitio ya son las de la web nueva
+      (2026-12-02).
 - [ ] **Capturas del panel web** de Auto Vision y Universidad Construrama con datos de
       demostración, para sus casos y la página de software a la medida (Privada ya la tiene).
 - [ ] **Artículos, uno al mes en español y en inglés** ([MARKETING.md](MARKETING.md) §5). Publicados:
