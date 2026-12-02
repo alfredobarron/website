@@ -7,7 +7,7 @@ const mono = require('../monograma.json')
 const ORIGEN = 'https://alfredobarron.com'
 // ID de medición de Google Analytics 4 (propiedad 424908612).
 const ANALITICA = 'G-H03GCQWQ13'
-const VERSION = '20261119a'
+const VERSION = '20261202a'
 const TELEFONO = '+52 81 1897 7886'
 const CORREO = 'hola@alfredobarron.com'
 
@@ -43,6 +43,15 @@ const T = {
             ficha: 'Ficha del proyecto',
             construi: 'Lo que construí',
             asiSeVe: 'Así se ve',
+        },
+        // Rótulos fijos de los artículos.
+        articulo: {
+            migas: ['/articulos/', 'Artículos'],
+            actualizado: 'Actualizado el',
+            lectura: 'min de lectura',
+            menciona: 'Los proyectos que menciona',
+            meses: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+            dia: (d, mes, a) => `${d} de ${mes} de ${a}`,
         },
         pie: {
             frase: 'Software a la medida, apps móviles y sitios web. Monterrey, Nuevo León.',
@@ -87,11 +96,20 @@ const T = {
             construi: 'What I built',
             asiSeVe: 'How it looks',
         },
+        articulo: {
+            migas: ['/en/articles/', 'Articles'],
+            actualizado: 'Updated',
+            lectura: 'min read',
+            menciona: 'The projects it mentions',
+            meses: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+            dia: (d, mes, a) => `${mes} ${d}, ${a}`,
+        },
         pie: {
             frase: 'Custom software, mobile apps and websites. Monterrey, Mexico.',
             servicios: 'Services',
             proyectos: 'Work',
             contacto: 'Contact',
+            articulos: ['/en/articles/', 'Articles'],
             derechos: 'Alfredo Barrón. All rights reserved.',
             hecho: 'Made in Monterrey.',
         },

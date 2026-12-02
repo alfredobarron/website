@@ -270,23 +270,25 @@ ${contacto(idioma, { mensaje: p.mensaje, titulo: p.cierre })}`
 
 // ── Artículos ───────────────────────────────────────────────────────────
 
-const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
-const dia = iso => { const [a, m, d] = iso.split('-').map(Number); return `${d} de ${MESES[m - 1]} de ${a}` }
+const dia = (iso, idioma) => {
+    const r = T[idioma].articulo, [a, m, d] = iso.split('-').map(Number)
+    return r.dia(d, r.meses[m - 1], a)
+}
 
-// Lista de artículos con filete: la usan el inicio y /articulos/.
-function listaArticulos(lista) {
+// Lista de artículos con filete: la usan el inicio y /articulos/ (o /en/articles/).
+function listaArticulos(lista, idioma) {
     return `<ul class="ab-articulos">${lista.map(a => `
-                    <li><h3><a href="${a.ruta}">${a.h1}</a></h3><p>${a.descripcion}</p><time datetime="${a.fecha}">${dia(a.fecha)}</time></li>`).join('')}
+                    <li><h3><a href="${a.ruta}">${a.h1}</a></h3><p>${a.descripcion}</p><time datetime="${a.fecha}">${dia(a.fecha, idioma)}</time></li>`).join('')}
                 </ul>`
 }
 
 // En el inicio va después de «Sobre mí», que tiene el mismo fondo: `--pegada` le quita el aire
 // de arriba para que no se junten dos.
-function articulos(d) {
+function articulos(d, idioma) {
     return `        <section id="${d.id}" class="ab-seccion ab-seccion--pegada">
             <div class="ab-ancho">
                 ${cabezaSeccion(d.titulo, d.bajada)}
-                ${listaArticulos(d.lista)}
+                ${listaArticulos(d.lista, idioma)}
             </div>
         </section>`
 }
@@ -301,7 +303,7 @@ function paginaArticulos(d, idioma) {
         </section>
         <section class="ab-seccion ab-seccion--blanca">
             <div class="ab-ancho">
-                ${listaArticulos(d.lista)}
+                ${listaArticulos(d.lista, idioma)}
             </div>
         </section>
 ${contacto(idioma)}`
@@ -316,13 +318,13 @@ const bloque = ([tipo, x]) => ({
 }[tipo]())
 
 function paginaArticulo(a, idioma) {
-    const t = T[idioma].pagina
+    const t = T[idioma].pagina, r = T[idioma].articulo
     return `        <section class="ab-portada ab-portada--interior">
             <div class="ab-ancho">
                 ${migas(a.migas, idioma)}
                 <h1>${a.h1}</h1>
                 <p class="ab-respuesta">${a.respuesta}</p>
-                <p class="ab-articulo__meta">Alfredo Barrón · <time datetime="${a.fecha}">${dia(a.fecha)}</time>${a.actualizado ? ` · Actualizado el <time datetime="${a.actualizado}">${dia(a.actualizado)}</time>` : ''} · ${a.minutos} min de lectura</p>
+                <p class="ab-articulo__meta">Alfredo Barrón · <time datetime="${a.fecha}">${dia(a.fecha, idioma)}</time>${a.actualizado ? ` · ${r.actualizado} <time datetime="${a.actualizado}">${dia(a.actualizado, idioma)}</time>` : ''} · ${a.minutos} ${r.lectura}</p>
             </div>
         </section>
         <section class="ab-seccion ab-seccion--blanca">
@@ -334,12 +336,12 @@ function paginaArticulo(a, idioma) {
         </section>
 ${a.casos.length ? `        <section class="ab-seccion">
             <div class="ab-ancho">
-                ${cabezaSeccion('Los proyectos que menciona')}
+                ${cabezaSeccion(r.menciona)}
                 <div class="ab-casos">${a.casos.map(c => tarjetaCaso(c, { rotuloA: t.antes, rotuloB: t.hoy })).join('')}
                 </div>
             </div>
         </section>
-` : ''}${a.preguntas ? seccionPreguntas({ id: 'preguntas', titulo: t.preguntas, lista: a.preguntas }, true) + '\n' : ''}${contacto(idioma, { mensaje: a.mensaje, titulo: a.cierre })}`
+` : ''}${a.preguntas ? seccionPreguntas({ id: idioma === 'es' ? 'preguntas' : 'faq', titulo: t.preguntas, lista: a.preguntas }, true) + '\n' : ''}${contacto(idioma, { mensaje: a.mensaje, titulo: a.cierre })}`
 }
 
 module.exports = { portada, ruta, clientes, servicios, proyectos, pasos, sobre, seccionPreguntas, paginaServicio, paginaProyecto, articulos, paginaArticulos, paginaArticulo }

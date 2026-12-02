@@ -1,6 +1,6 @@
 // Artículos de alfredobarron.com (docs/MARKETING.md §5): uno al mes, en
-// español, cada uno responde una pregunta que hace un prospecto antes de
-// contratar. Misma regla que el resto del sitio: solo datos públicos y
+// español y en inglés (articulos-en.js, emparejado por `clave`); cada uno
+// responde una pregunta que hace un prospecto antes de contratar. Misma regla que el resto del sitio: solo datos públicos y
 // comprobables, sin cifras internas ni precios que no se hayan decidido publicar.
 //
 // Cada artículo: `clave` (también es su dirección, /articulos/<clave>/), `fecha`
@@ -15,6 +15,84 @@ const { SERVICIOS, PROYECTOS } = require('./datos-es')
 const liga = (ruta, texto) => `<a href="${ruta}">${texto}</a>`
 
 const articulos = [
+    {
+        clave: 'como-publicar-una-app-en-app-store-y-google-play',
+        fecha: '2026-12-02',
+        titulo: 'Cómo publicar una app en App Store y Google Play | Alfredo Barrón',
+        descripcion: 'Los pasos para publicar una app en las dos tiendas, cuánto cuestan las cuentas, cuánto tarda la revisión y por qué rechazan una app, con casos reales.',
+        og: 'articulo-como-publicar-una-app',
+        h1: 'Cómo publicar una app en App Store y Google Play: pasos, tiempos y costos',
+        respuesta: 'Para publicar una app necesitas una cuenta de desarrollador en cada tienda (Apple cobra 99 dólares al año y Google 25 dólares una sola vez), una ficha con textos, capturas y aviso de privacidad, y pasar una revisión. Google suele aprobar en uno a seis días; Apple, la primera vez, puede tardar varias semanas si pide información. Cuenta con un mes entre el primer envío y tener las dos apps publicadas.',
+        mensaje: 'Hola Alfredo, leí tu artículo sobre cómo publicar una app y quiero platicar de la mía.',
+        cuerpo: [
+            ['h2', 'Antes de empezar: las cuentas'],
+            ['p', 'Cada tienda pide su propia cuenta de desarrollador, y es la cuenta, no el programador, la que queda como dueña de la app frente a los usuarios. Lo más importante de este artículo está aquí: <strong>abre las cuentas a nombre de tu empresa</strong>, no a nombre de quien te desarrolla la app. Si mañana cambias de proveedor, la app y sus reseñas se quedan contigo.'],
+            ['tabla', {
+                cabeza: ['', 'App Store (Apple)', 'Google Play'],
+                filas: [
+                    ['Costo de la cuenta', '99 dólares al año', '25 dólares, un solo pago'],
+                    ['Cuenta de empresa', 'Pide el número D-U-N-S de la empresa', 'Pide el número D-U-N-S de la empresa'],
+                    ['Si dejas de pagar', 'La app sale de la tienda', 'No aplica'],
+                    ['Antes de publicar', 'Pruebas con TestFlight (opcional)', 'Las cuentas personales nuevas deben hacer una prueba cerrada: 12 personas durante 14 días'],
+                ],
+            }],
+            ['p', 'El D-U-N-S es un número gratuito que identifica a la empresa; tramitarlo puede tardar una o dos semanas, así que conviene pedirlo desde que empieza el desarrollo y no al final.'],
+
+            ['h2', 'Los pasos para publicar'],
+            ['ol', [
+                '<strong>Generar la versión de tienda.</strong> Con React Native y Expo, las dos apps salen del mismo código y se construyen y envían con un comando. El identificador de la app (por ejemplo, mx.privada.clients) no se puede cambiar después sin crear una ficha nueva y perder las descargas y reseñas: hay que decidirlo bien desde el principio.',
+                '<strong>Preparar la ficha.</strong> Nombre, descripción, ícono, capturas de pantalla en los tamaños que pide cada tienda y, en Google Play, una imagen de portada. El nombre tiene que estar libre: «Presente», una app de mi producto para escuelas, ya existía en el App Store y la ficha quedó como «Presente Familias».',
+                '<strong>Declarar qué datos usa la app.</strong> Las dos tiendas piden un cuestionario de privacidad (en Apple, «App Privacy»; en Google, «Seguridad de los datos») y la liga a un aviso de privacidad. Lo que declares debe coincidir con lo que la app hace de verdad, incluidas las librerías que agregaste.',
+                '<strong>Dar acceso al revisor.</strong> Si la app pide iniciar sesión, las dos tiendas exigen una cuenta de prueba que funcione, con datos de ejemplo.',
+                '<strong>Responder la clasificación por edad</strong> y el público al que va dirigida.',
+                '<strong>Enviar a revisión y publicar.</strong> Al aprobarse, puedes publicar en ese momento o dejarla lista para una fecha.',
+            ]],
+
+            ['h2', 'Cuánto tarda la revisión'],
+            ['p', 'Estos son tiempos reales de mis propias apps, del envío a la aprobación:'],
+            ['tabla', {
+                cabeza: ['', 'Google Play', 'App Store'],
+                filas: [
+                    ['Privada, agosto de 2026', 'De 2 a 6 días', '19 días, con una solicitud de información de por medio'],
+                    ['Presente, noviembre de 2026', 'El mismo día', 'Apple pidió más información al día siguiente'],
+                ],
+            }],
+            ['p', 'Apple revisa la mayoría de las apps en uno o dos días, pero la primera versión de una app nueva es la que más preguntas recibe. Cada vez que te piden algo, el reloj vuelve a empezar cuando respondes. Por eso no conviene anunciar una fecha de lanzamiento hasta tener las dos aprobaciones.'],
+
+            ['h2', 'Por qué rechazan una app'],
+            ['p', 'Casi nunca es por la app en sí. En mis proyectos, todos los rechazos fueron por la información que acompaña al envío:'],
+            ['ul', [
+                '<strong>Falta un dato de contacto.</strong> Apple detuvo la revisión de las dos apps de Privada porque el bloque de contacto para el revisor estaba vacío, aunque la cuenta de prueba sí estaba. Además, llenarlo no basta: hay que responder el mensaje o volver a enviar, o la revisión no avanza.',
+                '<strong>Apple quiere entender la app.</strong> Con Presente pidió un video de la app en un iPhone físico, para qué sirve y a quién va dirigida, cómo se entra y qué servicios externos usa. Pasa sobre todo con apps que parecen hechas para una sola organización.',
+                '<strong>Un permiso que la app no declaraba.</strong> Google rechazó una actualización de Privada porque una librería de analítica agregaba el permiso del identificador de publicidad, y la ficha decía que no se usaba. Se resolvió bloqueando ese permiso en la app.',
+                '<strong>Permisos delicados.</strong> La ubicación en segundo plano, la cámara o los contactos piden una justificación, y a veces un video. En Tráeme se quitó el seguimiento en segundo plano del repartidor porque no era indispensable y alargaba la revisión.',
+            ]],
+
+            ['h2', 'La cuenta de prueba importa más de lo que parece'],
+            ['p', 'Los revisores sí usan la app, y no solo en la primera revisión. El de Google entró a Privada con la cuenta de prueba y usó el control de acceso como lo haría un residente; en Tráeme, el revisor entraba cada pocas semanas con una cuenta de administrador y llegó a calificar un pedido. Mis recomendaciones:'],
+            ['ul', [
+                'Una cuenta solo para las tiendas, con los permisos mínimos y datos de ejemplo, nunca la de un usuario real ni la del dueño.',
+                'Que su contraseña no cambie: si caduca, el revisor no puede entrar y la app se rechaza.',
+                'Que su información se vea siempre en orden. A una cuenta de prueba de Privada le cayó un cargo y quedó en mora; el revisor habría visto la app bloqueada.',
+            ]],
+
+            ['h2', 'Después de publicar'],
+            ['p', 'Una app publicada no se queda quieta. Hay dos formas de actualizarla:'],
+            ['ul', [
+                '<strong>Actualización inmediata (OTA).</strong> Si el cambio es solo de pantallas o de lógica, con Expo se publica en minutos, sin pasar por la revisión, y les llega a los usuarios la siguiente vez que abren la app.',
+                '<strong>Versión nueva en la tienda.</strong> Si cambian permisos, el ícono, librerías nativas o la versión de Expo, hay que generar otra versión y pasar de nuevo por la revisión.',
+            ]],
+            ['p', 'Además, las tiendas cambian sus reglas cada año: nuevas versiones mínimas del sistema, nuevos cuestionarios, nuevos tamaños de imagen. Mantener una app incluye revisar la ficha de vez en cuando, no solo el código.'],
+            ['p', `Si estás por publicar tu primera app o una se atoró en la revisión, puedo ayudarte con el proceso completo. Es parte de lo que hago en el ${liga(SERVICIOS.apps, 'desarrollo de apps móviles')}.`],
+        ],
+        preguntas: [
+            ['¿Cuánto cuesta publicar una app en las dos tiendas?', 'Las cuentas cuestan 99 dólares al año en Apple y 25 dólares una sola vez en Google. Publicar no tiene otro costo; las tiendas cobran una comisión solo si la app vende contenido digital dentro de ella.'],
+            ['¿Puedo publicar la app con la cuenta de mi desarrollador?', 'Se puede, pero no conviene: la app queda a nombre de quien es dueño de la cuenta, y pasarla a otra cuenta es un trámite que no siempre se puede hacer. Abre las cuentas a nombre de tu empresa y dale acceso a tu desarrollador.'],
+            ['¿Qué pasa si Apple o Google rechazan mi app?', 'Te dicen el motivo y la regla que aplica. Casi siempre se resuelve contestando con la información que piden o corrigiendo la ficha, y se vuelve a enviar. No hay límite de envíos.'],
+        ],
+        casos: ['privadaApp', 'traemeApp'],
+        cierre: 'Cuéntame en qué punto está tu app',
+    },
     {
         clave: 'software-a-la-medida-o-comercial',
         fecha: '2026-11-19',

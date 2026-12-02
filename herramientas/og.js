@@ -9,7 +9,8 @@ const { chromium } = require('playwright')
 const mono = require('./monograma.json')
 const es = require('./sitio/datos-es')
 const en = require('./sitio/datos-en')
-const { articulos } = require('./sitio/articulos-es')
+const artEs = require('./sitio/articulos-es')
+const artEn = require('./sitio/articulos-en')
 
 const RAIZ = path.join(__dirname, '..')
 const SALIDA = path.join(RAIZ, 'img/og')
@@ -22,8 +23,12 @@ const laminas = [
     ...es.proyectos.map(p => [p.og, p.h1, 'Un proyecto de Alfredo Barrón']),
     ...en.servicios.map(s => [s.og, s.h1, 'Alfredo Barrón, software architect in Monterrey, Mexico']),
     ...en.proyectos.map(p => [p.og, p.h1, 'A project by Alfredo Barrón']),
-    ...articulos.map(a => [a.og, a.h1, 'Un artículo de Alfredo Barrón']),
+    ...artEs.articulos.map(a => [a.og, a.h1, 'Un artículo de Alfredo Barrón']),
+    ...artEn.articulos.map(a => [a.og, a.h1, 'An article by Alfredo Barrón']),
 ]
+// Con un nombre, solo esas láminas: node og.js articulo-x articulo-x-en
+const solo = process.argv.slice(2)
+if (solo.length) laminas.splice(0, laminas.length, ...laminas.filter(([n]) => solo.includes(n)))
 
 const html = (titulo, pie) => `<!doctype html><meta charset="utf-8"><style>
 @font-face { font-family: FD; src: url(${fuente('FunnelDisplay-Variable-latin.woff2')}); font-weight: 300 800; }

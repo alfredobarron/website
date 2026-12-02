@@ -3,6 +3,29 @@
 La historia del sitio: lo hecho y lo decidido, con su porqué. Lo abierto vive en
 [PENDIENTES.md](PENDIENTES.md).
 
+## 2026-12-02 · Artículos en inglés, el de diciembre y la 404 en los dos idiomas
+
+Con esto todo el sitio existe en español y en inglés, salvo `reportr/privacidad.html`, que se va
+con Reportr a Privada.
+
+- **Artículo de diciembre**: «Cómo publicar una app en App Store y Google Play: pasos, tiempos y
+  costos», el tercero de la lista de [MARKETING.md](MARKETING.md) §5. Usa tiempos y rechazos reales
+  de Privada, Presente y Tráeme (sacados de sus `docs/`): Google aprobó en 0 a 6 días; Apple tardó
+  19 días con Privada y le pidió información a Presente. Lo que no estaba en los docs (las cuotas
+  de 99 y 25 dólares, el D-U-N-S y la prueba cerrada de 12 personas por 14 días) son reglas
+  públicas de las tiendas.
+- **Artículos en inglés**: `herramientas/sitio/articulos-en.js`, emparejado por `clave` con
+  `articulos-es.js` como los servicios y los casos. Dirección `/en/articles/<slug>/` con el `slug`
+  en inglés. `construir.js` se detiene si un artículo en español no tiene su versión en inglés.
+  De ahí salen el `hreflang`, el cambio de idioma a la misma página, el sitemap (el índice y cada
+  artículo en pareja), `llms.txt` (sección «In English») y la sección «Articles» del inicio en
+  inglés con los tres más nuevos. El pie en inglés liga a `/en/articles/`.
+- **Rótulos de artículo por idioma** (fecha, «min de lectura», «Los proyectos que menciona»): en
+  `T[idioma].articulo` de `plantilla.js`.
+- **404**: GitHub Pages sirve un solo `404.html`, así que lleva los dos idiomas, español arriba e
+  inglés abajo (`noExiste` de `datos-en.js`), cada uno con su botón.
+- **`og.js`** acepta nombres para generar solo esas láminas (`node og.js articulo-x articulo-x-en`).
+
 ## 2026-11-19 · Sección de artículos y el primero
 
 El sitio ya tiene artículos en `/articulos/` (solo en español), como pedía

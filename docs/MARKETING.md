@@ -53,6 +53,7 @@ propios en producción, casos explicados y trato directo**, y por las búsquedas
 | `/en/` | custom software developer Mexico (nearshore) |
 | `/en/custom-software-development/`, `/en/mobile-app-development/`, `/en/web-design/`, `/en/software-consulting/` | custom software development Mexico; iOS and Android app development Mexico; web design Mexico; software consulting, AWS architecture |
 | `/en/work/…` (5 casos) | el nombre de cada proyecto y su tipo en inglés (delivery app, software for gated communities…) |
+| `/en/articles/…` | la pregunta de cada artículo en inglés (how to publish an app…) |
 
 - Un `h1` por página con la búsqueda principal; títulos de menos de 65 caracteres y descripciones
   propias por página.
@@ -61,7 +62,7 @@ propios en producción, casos explicados y trato directo**, y por las búsquedas
 - Enlaces internos: inicio → servicios → casos → contacto, y el pie con todo.
 - Rendimiento: sin frameworks ni librerías; una hoja de estilos, un script de 2 KB, dos fuentes
   variables precargadas e imágenes en WebP con carga diferida.
-- `sitemap.xml` con las 12 URL y `404.html` propio.
+- `sitemap.xml` con todas las páginas (cada una con su pareja de idioma) y `404.html` en los dos idiomas.
 
 **Cada mes** (10 minutos): en Search Console, ver consultas con impresiones y pocos clics (ajustar
 título y descripción) y consultas donde el sitio sale en la posición 8 a 20 (ampliar esa página o
@@ -164,9 +165,9 @@ qué construyes, liga al sitio y a los casos); fijar `smoke`, `laravel-scaffold`
   Universidad Construrama) con la liga directa de reseña. Cinco reseñas reales valen más que
   cualquier otra cosa de este documento.
 
-## 5. Contenido: un artículo al mes, en español, para quien compra
+## 5. Contenido: un artículo al mes, en español y en inglés, para quien compra
 
-Los artículos viven en el sitio (`/articulos/…`), no en Medium: así posicionan al dominio y los
+Los artículos viven en el sitio (`/articulos/…` y su versión en `/en/articles/…`), no en Medium: así posicionan al dominio y los
 asistentes citan a alfredobarron.com. Cada uno responde una pregunta que hace un prospecto antes
 de contratar, con ejemplos de los proyectos propios. Orden sugerido:
 

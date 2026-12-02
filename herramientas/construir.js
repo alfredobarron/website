@@ -11,7 +11,8 @@ const P = require('./sitio/plantilla')
 const S = require('./sitio/secciones')
 const es = require('./sitio/datos-es')
 const en = require('./sitio/datos-en')
-const { articulos, indice } = require('./sitio/articulos-es')
+const artEs = require('./sitio/articulos-es')
+const artEn = require('./sitio/articulos-en')
 
 const RAIZ = path.join(__dirname, '..')
 const HOY = new Date().toISOString().slice(0, 10)
@@ -34,15 +35,15 @@ function inicio(d, idioma, columnas) {
         S.proyectos(d.proyectos),
         S.pasos(d.pasos),
         S.sobre(d.sobre),
-        d.articulos && S.articulos(d.articulos),
+        d.articulos && S.articulos(d.articulos, idioma),
         S.seccionPreguntas(d.preguntas),
         P.contacto(idioma),
     ].filter(Boolean).join('\n')
     escribir(d.ruta, P.documento({ ...d, idioma, cuerpo, columnas, guion: true, ld: [P.preguntasLd(d.preguntas.lista)] }))
 }
-// El inicio en español lista los tres artículos más nuevos.
-inicio({ ...es.inicio, articulos: { id: 'articulos', titulo: 'Artículos', bajada: indice.respuesta, lista: articulos.slice(0, 3) } }, 'es', es.columnas)
-inicio(en.inicio, 'en', en.columnas)
+// El inicio lista los tres artículos más nuevos de su idioma.
+inicio({ ...es.inicio, articulos: { id: 'articulos', titulo: 'Artículos', bajada: artEs.indice.respuesta, lista: artEs.articulos.slice(0, 3) } }, 'es', es.columnas)
+inicio({ ...en.inicio, articulos: { id: 'articles', titulo: 'Articles', bajada: artEn.indice.respuesta, lista: artEn.articulos.slice(0, 3) } }, 'en', en.columnas)
 
 // ── Servicios y proyectos (es y en) ─────────────────────────────────────
 // Cada página existe en los dos idiomas con la misma `clave`: de ahí salen el hreflang y la
@@ -105,26 +106,34 @@ for (const [idioma, d, lengua] of IDIOMAS) {
     }
 }
 
-// ── Artículos (solo en español) ─────────────────────────────────────────
-{
-    const m = P.T.es.pagina.migas
-    const migasIndice = [m.inicio, [indice.ruta, 'Artículos']]
+// ── Artículos (es y en) ─────────────────────────────────────────────────
+// Cada artículo existe en los dos idiomas con la misma `clave`, como los servicios y proyectos.
+const ART = { es: artEs, en: artEn }
+const articuloEn = clave => artEn.articulos.find(a => a.clave === clave)
+const alternosArticulo = clave => ({ 'es-MX': artEs.articulos.find(a => a.clave === clave).ruta, en: articuloEn(clave).ruta })
+const alternosIndice = { 'es-MX': artEs.indice.ruta, en: artEn.indice.ruta }
+for (const a of artEs.articulos) if (!articuloEn(a.clave)) throw new Error(`Falta la versión en inglés de ${a.clave}`)
+
+for (const [idioma, d, lengua] of IDIOMAS) {
+    const { articulos, indice } = ART[idioma]
+    const m = P.T[idioma].pagina.migas, r = P.T[idioma].articulo
+    const migasIndice = [m.inicio, r.migas]
     escribir(indice.ruta, P.documento({
-        ...indice, idioma: 'es', columnas: es.columnas, tituloOg: 'Artículos sobre software para empresas',
-        cuerpo: S.paginaArticulos({ ...indice, migas: migasIndice, lista: articulos }, 'es'),
+        ...indice, idioma, columnas: d.columnas, tituloOg: indice.titulo.split(' | ')[0], alternos: alternosIndice,
+        cuerpo: S.paginaArticulos({ ...indice, migas: migasIndice, lista: articulos }, idioma),
         ld: [
-            { '@type': 'Blog', '@id': `${P.ORIGEN}${indice.ruta}#blog`, name: 'Artículos de Alfredo Barrón', url: P.ORIGEN + indice.ruta, inLanguage: 'es-MX', publisher: { '@id': `${P.ORIGEN}/#negocio` } },
+            { '@type': 'Blog', '@id': `${P.ORIGEN}${indice.ruta}#blog`, name: idioma === 'es' ? 'Artículos de Alfredo Barrón' : 'Articles by Alfredo Barrón', url: P.ORIGEN + indice.ruta, inLanguage: lengua, publisher: { '@id': `${P.ORIGEN}/#negocio` } },
             P.migasLd(migasIndice),
         ],
     }))
     for (const a of articulos) {
-        const migas = [m.inicio, [indice.ruta, 'Artículos'], [a.ruta, a.h1]]
+        const migas = [m.inicio, r.migas, [a.ruta, a.h1]]
         // Minutos de lectura a 200 palabras por minuto, contando solo el texto del cuerpo.
         const palabras = JSON.stringify(a.cuerpo).replace(/<[^>]+>/g, ' ').split(/\s+/).length
-        const datos = { ...a, migas, minutos: Math.max(1, Math.round(palabras / 200)), casos: (a.casos || []).map(k => es.CASOS[k]) }
+        const datos = { ...a, migas, minutos: Math.max(1, Math.round(palabras / 200)), casos: (a.casos || []).map(k => d.CASOS[k]) }
         escribir(a.ruta, P.documento({
-            ...a, idioma: 'es', columnas: es.columnas, tituloOg: a.h1, tipoOg: 'article',
-            cuerpo: S.paginaArticulo(datos, 'es'),
+            ...a, idioma, columnas: d.columnas, tituloOg: a.h1, tipoOg: 'article', alternos: alternosArticulo(a.clave),
+            cuerpo: S.paginaArticulo(datos, idioma),
             ld: [
                 {
                     '@type': 'BlogPosting',
@@ -136,7 +145,7 @@ for (const [idioma, d, lengua] of IDIOMAS) {
                     image: `${P.ORIGEN}/img/og/${a.og}.png`,
                     datePublished: a.fecha,
                     dateModified: a.actualizado || a.fecha,
-                    inLanguage: 'es-MX',
+                    inLanguage: lengua,
                     author: { '@id': `${P.ORIGEN}/#persona` },
                     publisher: { '@id': `${P.ORIGEN}/#negocio` },
                     isPartOf: { '@id': `${P.ORIGEN}${indice.ruta}#blog` },
@@ -149,11 +158,18 @@ for (const [idioma, d, lengua] of IDIOMAS) {
 }
 
 // ── 404 ─────────────────────────────────────────────────────────────────
-const n = es.noExiste
-escribir(n.ruta, P.documento({
-    ...n, idioma: 'es', columnas: es.columnas, noindex: true,
-    cuerpo: `        <section class="ab-vacio"><div class="ab-ancho"><h1>${n.h1}</h1><p>${n.texto}</p><a class="ab-boton" href="/">${n.boton}</a></div></section>`,
-}))
+// GitHub Pages sirve un solo 404.html para todo el sitio, así que lleva los dos idiomas: primero
+// español y debajo inglés, cada uno con su botón al inicio de su idioma.
+{
+    const [n, x] = [es.noExiste, en.noExiste]
+    escribir(n.ruta, P.documento({
+        ...n, idioma: 'es', columnas: es.columnas, noindex: true,
+        cuerpo: `        <section class="ab-vacio"><div class="ab-ancho">
+            <h1>${n.h1}</h1><p>${n.texto}</p><a class="ab-boton" href="/">${n.boton}</a>
+            <div class="ab-vacio__otro" lang="en"><h2>${x.h1}</h2><p>${x.texto}</p><a class="ab-boton ab-boton--linea" href="/en/" hreflang="en">${x.boton}</a></div>
+        </div></section>`,
+    }))
+}
 
 // ── sitemap.xml ─────────────────────────────────────────────────────────
 const hreflang = a => [
@@ -168,7 +184,11 @@ const pares = [
 ]
 const urls = [
     ...pares.flatMap(a => [[a['es-MX'], hreflang(a)], [a.en, hreflang(a)]]),
-    [indice.ruta], ...articulos.map(a => [a.ruta, null, a.actualizado || a.fecha]),
+    [alternosIndice['es-MX'], hreflang(alternosIndice)], [alternosIndice.en, hreflang(alternosIndice)],
+    ...artEs.articulos.flatMap(a => {
+        const alt = alternosArticulo(a.clave), b = articuloEn(a.clave)
+        return [[a.ruta, hreflang(alt), a.actualizado || a.fecha], [b.ruta, hreflang(alt), b.actualizado || b.fecha]]
+    }),
     ['/reportr/privacidad.html'],
 ]
 escribir('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
@@ -217,12 +237,13 @@ ${es.proyectos.map(p => `- [${p.nombre}](${P.ORIGEN}${p.ruta}): ${p.respuesta}`)
 
 ## Artículos
 
-${articulos.map(a => `- [${a.h1}](${P.ORIGEN}${a.ruta}): ${a.respuesta}`).join('\n')}
+${artEs.articulos.map(a => `- [${a.h1}](${P.ORIGEN}${a.ruta}): ${a.respuesta}`).join('\n')}
 
 ## In English
 
 ${en.servicios.map(x => `- [${x.nombre}](${P.ORIGEN}${x.ruta}): ${x.respuesta}`).join('\n')}
 ${en.proyectos.map(x => `- [${x.nombre}](${P.ORIGEN}${x.ruta}): ${x.respuesta}`).join('\n')}
+${artEn.articulos.map(a => `- [${a.h1}](${P.ORIGEN}${a.ruta}): ${a.respuesta}`).join('\n')}
 
 ## Cómo trabaja
 

@@ -705,6 +705,14 @@ const proyectos = [
     },
 ]
 
+// The 404 page carries both languages (GitHub Pages serves a single 404.html): this is its
+// English half, under the Spanish one.
+const noExiste = {
+    h1: 'This page does not exist',
+    texto: 'The address may be misspelled or the page may have moved. From the home page you can reach the services and the case studies.',
+    boton: 'Go to the home page',
+}
+
 const columnas = {
     servicios: [
         [SERVICIOS.software, 'Custom software'],
@@ -721,4 +729,4 @@ const columnas = {
     ],
 }
 
-module.exports = { SERVICIOS, PROYECTOS, CASOS, inicio, servicios, proyectos, columnas }
+module.exports = { SERVICIOS, PROYECTOS, CASOS, inicio, servicios, proyectos, noExiste, columnas }

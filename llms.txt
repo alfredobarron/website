@@ -19,6 +19,7 @@
 
 ## Artículos
 
+- [Cómo publicar una app en App Store y Google Play: pasos, tiempos y costos](https://alfredobarron.com/articulos/como-publicar-una-app-en-app-store-y-google-play/): Para publicar una app necesitas una cuenta de desarrollador en cada tienda (Apple cobra 99 dólares al año y Google 25 dólares una sola vez), una ficha con textos, capturas y aviso de privacidad, y pasar una revisión. Google suele aprobar en uno a seis días; Apple, la primera vez, puede tardar varias semanas si pide información. Cuenta con un mes entre el primer envío y tener las dos apps publicadas.
 - [Software a la medida o software comercial: cómo decidir](https://alfredobarron.com/articulos/software-a-la-medida-o-comercial/): Conviene un software comercial cuando tu proceso es igual al de muchas otras empresas, como la contabilidad o la nómina. Conviene uno a la medida cuando el proceso es propio de tu negocio, ningún programa lo resuelve bien y lo que hoy pagas en licencias o en trabajo a mano ya pesa más que construirlo.
 
 ## In English
@@ -32,6 +33,8 @@
 - [Tráeme](https://alfredobarron.com/en/work/traeme/): Tráeme is a delivery service that brings food, groceries, pharmacy orders and packages in Monterrey and Hidalgo del Parral, Mexico. I founded it in 2019 and built its whole system: one API and three mobile apps, one for each person who takes part in an order.
 - [Privada](https://alfredobarron.com/en/work/privada/): Privada is Mexican software for gated communities and condominiums. It brings residents, the gatehouse and management into one system: access control with QR codes, dues collection that enforces itself and an entry and exit log with evidence. It is my own product: I designed and built all of it, including the device that opens the barrier.
 - [Reportr](https://alfredobarron.com/en/work/reportr/): Reportr is an app for reporting problems in buildings. The team that spots them, for example the cleaning crew, creates the report with photos; the maintenance manager assigns it to a technician and everyone follows the progress until it is fixed. I designed and built the app and its server.
+- [How to publish an app on the App Store and Google Play: steps, timing and costs](https://alfredobarron.com/en/articles/how-to-publish-an-app-on-the-app-store-and-google-play/): To publish an app you need a developer account in each store (Apple charges 99 dollars a year and Google 25 dollars once), a listing with copy, screenshots and a privacy policy, and to pass a review. Google usually approves in one to six days; Apple, the first time, can take several weeks if it asks for information. Plan on a month between the first submission and having both apps live.
+- [Custom software or off-the-shelf software: how to decide](https://alfredobarron.com/en/articles/custom-vs-off-the-shelf-software/): Off-the-shelf software makes sense when your process is the same as in many other companies, like accounting or payroll. Custom software makes sense when the process is unique to your business, no program handles it well and what you pay today in licenses or manual work already outweighs building it.
 
 ## Cómo trabaja
 
